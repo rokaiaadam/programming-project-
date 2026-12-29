@@ -7,7 +7,7 @@
 #include "input.h"
 #include "player.h"
 
-/* ---------- helpers ---------- */
+//helpers 
 
 static int isComputerName(const char *name) {
     return strcmp(name, "Computer") == 0;
@@ -24,7 +24,7 @@ static int containsIgnoreCase(const char *hay, const char *needle) {
     return 0;
 }
 
-/* Sorting: simple bubble sort. */
+// Sorting
 static void sortProfilesByScore(Profile *a, int n) {
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - 1 - i; j++) {
@@ -36,7 +36,7 @@ static void sortProfilesByScore(Profile *a, int n) {
     }
 }
 
-/* newest first when newestFirst = 1, otherwise oldest first */
+// newest first when newestFirst = 1, otherwise oldest first 
 static void sortMatchesByTime(MatchRecord *a, int n, int newestFirst) {
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - 1 - i; j++) {
@@ -59,7 +59,7 @@ static int daysInMonth(int month, int year) {
     return days[month - 1];
 }
 
-/* Strict DD/MM/YYYY check including real calendar dates. */
+// Strict DD/MM/YYYY check including real calendar dates. 
 static int isValidDate(const char *s) {
     if (strlen(s) != 10 || s[2] != '/' || s[5] != '/') return 0;
     for (int i = 0; i < 10; i++) {
@@ -73,7 +73,7 @@ static int isValidDate(const char *s) {
     return d >= 1 && d <= daysInMonth(m, y);
 }
 
-/* ---------- queries ---------- */
+// queries
 
 void printLeaderboard(void) {
     Profile *p;
