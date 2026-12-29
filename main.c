@@ -5,10 +5,8 @@
 #include "saveload.h"
 #include "queries.h"
 #include "input.h"
-
 #ifdef _WIN32
 #include <windows.h>
-/* lets the Windows console understand the color codes */
 static void enableColors(void) {
     HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
     DWORD mode = 0;
@@ -18,16 +16,12 @@ static void enableColors(void) {
 #else
 static void enableColors(void) { }
 #endif
-
 int main(void) {
     GameState g;
-
     enableColors();
-
     while (1) {
         clearScreen();
         int choice = getMainMenuChoice();
-
         if (choice == 1) {
             if (setupNewGame(&g, MODE_PVP)) playGame(&g);
             else pressEnterToContinue();
