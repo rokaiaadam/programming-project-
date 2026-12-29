@@ -10,8 +10,6 @@ static void stripNewline(char *s) {
     while (n > 0 && (s[n - 1] == '\n' || s[n - 1] == '\r')) s[--n] = '\0';
 }
 
-/* Splits line at '|'. Returns the number of fields, or -1 if
-   there are more than maxFields. */
 static int splitFields(char *line, char *fields[], int maxFields) {
     int n = 0;
     char *p = line;
@@ -85,7 +83,7 @@ static int saveProfiles(Profile *arr, int count) {
     return fclose(f) == 0;
 }
 
-// result: 1 = win, 0 = draw, -1 = loss. Returns 0 if memory ran out. 
+// result 1 = win, 0 = draw, -1 = loss. Returns 0 no memory. 
 static int updateProfile(Profile **arr, int *count, const Player *p, int score, int result) {
     int idx = -1;
     for (int i = 0; i < *count; i++) {
