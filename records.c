@@ -10,7 +10,7 @@ static void stripNewline(char *s) {
     while (n > 0 && (s[n - 1] == '\n' || s[n - 1] == '\r')) s[--n] = '\0';
 }
 
-/* Splits line at '|' (in place). Returns the number of fields, or -1 if
+/* Splits line at '|'. Returns the number of fields, or -1 if
    there are more than maxFields. */
 static int splitFields(char *line, char *fields[], int maxFields) {
     int n = 0;
@@ -35,7 +35,7 @@ static int toInt(const char *s, int *out) {
     return 1;
 }
 
-/* ---------- profiles ---------- */
+// profiles
 
 int loadProfiles(Profile **out, int *count) {
     *out = NULL;
@@ -85,7 +85,7 @@ static int saveProfiles(Profile *arr, int count) {
     return fclose(f) == 0;
 }
 
-/* result: 1 = win, 0 = draw, -1 = loss. Returns 0 if memory ran out. */
+// result: 1 = win, 0 = draw, -1 = loss. Returns 0 if memory ran out. 
 static int updateProfile(Profile **arr, int *count, const Player *p, int score, int result) {
     int idx = -1;
     for (int i = 0; i < *count; i++) {
@@ -109,7 +109,7 @@ static int updateProfile(Profile **arr, int *count, const Player *p, int score, 
     return 1;
 }
 
-/* ---------- match history ---------- */
+// match history
 
 int loadMatches(MatchRecord **out, int *count) {
     *out = NULL;
@@ -168,8 +168,7 @@ int isGameFinished(int id) {
     return found;
 }
 
-/* ---------- finishing a match ---------- */
-
+//finishing a match
 int recordFinishedMatch(const GameState *g) {
     char ts[24];
     time_t now = time(NULL);
