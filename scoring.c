@@ -12,7 +12,7 @@ int chainPoints(int len) {
 }
 
 int scoreMove(char board[ROWS][COLS], int row, int col) {
-    /* horizontal, vertical, diagonal \ , diagonal / */
+   
     static const int dr[4] = {0, 1, 1, 1};
     static const int dc[4] = {1, 0, 1, -1};
 
@@ -22,7 +22,7 @@ int scoreMove(char board[ROWS][COLS], int row, int col) {
     if (piece == ' ') return 0;
 
     for (int d = 0; d < 4; d++) {
-        int len = 1;                         /* the new piece itself */
+        int len = 1;                         
 
         int r = row + dr[d], c = col + dc[d];
         while (inside(r, c) && board[r][c] == piece) {
